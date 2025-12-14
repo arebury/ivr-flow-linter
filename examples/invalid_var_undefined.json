@@ -1,0 +1,29 @@
+{
+  "nodes": [
+    {
+      "id": "s",
+      "type": "Start"
+    },
+    {
+      "id": "set",
+      "type": "SetVar",
+      "vars_used": [
+        "foo"
+      ]
+    },
+    {
+      "id": "e",
+      "type": "End"
+    }
+  ],
+  "edges": [
+    {
+      "from": "s",
+      "to": "set"
+    },
+    {
+      "from": "set",
+      "to": "e"
+    }
+  ]
+}

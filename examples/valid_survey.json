@@ -1,0 +1,38 @@
+{
+  "nodes": [
+    {
+      "id": "s",
+      "type": "Start"
+    },
+    {
+      "id": "q1",
+      "type": "Ask",
+      "prompt": "Score 1-5?"
+    },
+    {
+      "id": "q2",
+      "type": "Ask",
+      "prompt": "Any comments?"
+    },
+    {
+      "id": "e",
+      "type": "End"
+    }
+  ],
+  "edges": [
+    {
+      "from": "s",
+      "to": "q1"
+    },
+    {
+      "from": "q1",
+      "to": "q2",
+      "is_fallback": true
+    },
+    {
+      "from": "q2",
+      "to": "e",
+      "is_fallback": true
+    }
+  ]
+}

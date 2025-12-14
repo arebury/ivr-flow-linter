@@ -1,0 +1,44 @@
+{
+  "nodes": [
+    {
+      "id": "s",
+      "type": "Start"
+    },
+    {
+      "id": "conf",
+      "type": "Ask",
+      "prompt": "Confirm transfer? Say yes."
+    },
+    {
+      "id": "t",
+      "type": "Transfer",
+      "meta": {
+        "target": "agent"
+      }
+    },
+    {
+      "id": "e",
+      "type": "End"
+    }
+  ],
+  "edges": [
+    {
+      "from": "s",
+      "to": "conf"
+    },
+    {
+      "from": "conf",
+      "to": "t",
+      "label": "yes"
+    },
+    {
+      "from": "conf",
+      "to": "e",
+      "is_fallback": true
+    },
+    {
+      "from": "t",
+      "to": "e"
+    }
+  ]
+}

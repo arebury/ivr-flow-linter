@@ -1,0 +1,68 @@
+{
+    "nodes": [
+        {
+            "id": "start",
+            "type": "Start"
+        },
+        {
+            "id": "welcome",
+            "type": "Speak",
+            "prompt": "Welcome to the fixed flow."
+        },
+        {
+            "id": "get_account",
+            "type": "Ask",
+            "prompt": "Please enter your account number.",
+            "vars_defined": [
+                "account_num"
+            ]
+        },
+        {
+            "id": "check_balance",
+            "type": "SetVar",
+            "vars_used": [
+                "account_num"
+            ],
+            "vars_defined": [
+                "balance"
+            ]
+        },
+        {
+            "id": "goodbye",
+            "type": "Speak",
+            "prompt": "Goodbye."
+        },
+        {
+            "id": "end",
+            "type": "End"
+        }
+    ],
+    "edges": [
+        {
+            "from": "start",
+            "to": "welcome"
+        },
+        {
+            "from": "welcome",
+            "to": "get_account"
+        },
+        {
+            "from": "get_account",
+            "to": "check_balance",
+            "label": "success"
+        },
+        {
+            "from": "get_account",
+            "to": "goodbye",
+            "is_fallback": true
+        },
+        {
+            "from": "check_balance",
+            "to": "goodbye"
+        },
+        {
+            "from": "goodbye",
+            "to": "end"
+        }
+    ]
+}

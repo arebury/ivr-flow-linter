@@ -1,0 +1,19 @@
+{
+  "nodes": [
+    {
+      "id": "s",
+      "type": "Start"
+    },
+    {
+      "id": "d",
+      "type": "Speak",
+      "prompt": "Stuck"
+    }
+  ],
+  "edges": [
+    {
+      "from": "s",
+      "to": "d"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "nodes": [
+    {
+      "id": "s",
+      "type": "Start"
+    },
+    {
+      "id": "c",
+      "type": "Ask",
+      "prompt": "Pay $10? Say confirm."
+    },
+    {
+      "id": "p",
+      "type": "Speak",
+      "prompt": "Paid.",
+      "meta": {
+        "action": "pay"
+      }
+    },
+    {
+      "id": "e",
+      "type": "End"
+    }
+  ],
+  "edges": [
+    {
+      "from": "s",
+      "to": "c"
+    },
+    {
+      "from": "c",
+      "to": "p",
+      "label": "confirm"
+    },
+    {
+      "from": "c",
+      "to": "e",
+      "is_fallback": true
+    },
+    {
+      "from": "p",
+      "to": "e"
+    }
+  ]
+}

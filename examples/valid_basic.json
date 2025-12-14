@@ -1,0 +1,27 @@
+{
+    "nodes": [
+        {
+            "id": "start",
+            "type": "Start"
+        },
+        {
+            "id": "greet",
+            "type": "Speak",
+            "prompt": "Welcome to our service."
+        },
+        {
+            "id": "end",
+            "type": "End"
+        }
+    ],
+    "edges": [
+        {
+            "from": "start",
+            "to": "greet"
+        },
+        {
+            "from": "greet",
+            "to": "end"
+        }
+    ]
+}

@@ -1,0 +1,23 @@
+{
+    "nodes": [
+        {
+            "id": "start",
+            "type": "Start"
+        },
+        {
+            "id": "orphan",
+            "type": "Speak",
+            "prompt": "Can you hear me?"
+        },
+        {
+            "id": "end",
+            "type": "End"
+        }
+    ],
+    "edges": [
+        {
+            "from": "start",
+            "to": "end"
+        }
+    ]
+}

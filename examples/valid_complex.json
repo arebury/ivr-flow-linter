@@ -1,0 +1,50 @@
+{
+  "nodes": [
+    {
+      "id": "s",
+      "type": "Start"
+    },
+    {
+      "id": "cond",
+      "type": "Condition"
+    },
+    {
+      "id": "a",
+      "type": "Speak",
+      "prompt": "A"
+    },
+    {
+      "id": "b",
+      "type": "Speak",
+      "prompt": "B"
+    },
+    {
+      "id": "e",
+      "type": "End"
+    }
+  ],
+  "edges": [
+    {
+      "from": "s",
+      "to": "cond"
+    },
+    {
+      "from": "cond",
+      "to": "a",
+      "condition": "x=1"
+    },
+    {
+      "from": "cond",
+      "to": "b",
+      "is_fallback": true
+    },
+    {
+      "from": "a",
+      "to": "e"
+    },
+    {
+      "from": "b",
+      "to": "e"
+    }
+  ]
+}
