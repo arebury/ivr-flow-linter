@@ -8,7 +8,9 @@
 
 A Model Context Protocol (MCP) server that validates IVR flows (JSON) providing a score, error detection (unreachable nodes, dead ends), and suggested fixes. Includes a Skybridge-pattern HTML widget for visualizing results directly in ChatGPT.
 
-[Demo Video](https://github.com/rafareses/ivr-flow-linter/raw/main/demo_video.mp4) *(Placeholder link)*
+[Demo Video](assets/demo_video.webp)
+
+![Widget Screenshot](assets/widget_screenshot.png)
 
 ## Features
 
@@ -33,7 +35,7 @@ A Model Context Protocol (MCP) server that validates IVR flows (JSON) providing 
 ### Setup
 ```bash
 # Clone
-git clone https://github.com/rafareses/ivr-flow-linter.git
+git clone https://github.com/arebury/ivr-flow-linter.git
 cd ivr-flow-linter
 
 # Virtual Environment
@@ -58,19 +60,20 @@ pytest tests/
 This project includes a `render.yaml` for 1-click deployment on Render.
 
 1. Create a new **Web Service** on [Render](https://render.com).
-2. Connect your GitHub repository.
+2. Connect your GitHub repository: `https://github.com/arebury/ivr-flow-linter`.
 3. Select "Python 3" runtime.
 4. **Build Command**: `pip install -r requirements.txt`
 5. **Start Command**: `uvicorn src.main:app --host 0.0.0.0 --port $PORT`
 
-## Connecting to ChatGPT
+## Connecting to ChatGPT (Apps SDK / MCP)
 
-You can use this as a Custom Action (GPT).
+This server acts as an **MCP Server** that exposes the `lint_flow` tool. The tool returns a Skybridge-compatible widget (`text/html+skybridge`) for rich visualization.
 
 1. Deploy the service to a public URL (e.g., `https://your-app.onrender.com`).
-2. Create a new GPT in ChatGPT.
-3. In **Configure** -> **Actions**, import from URL -> `https://your-app.onrender.com/openapi.yaml`.
-4. Test by providing an example JSON flow.
+2. Register the app in the OpenAI Developer Portal (for Apps SDK) using the manifest at `/.well-known/ai-plugin.json`.
+3. Alternatively, for **Custom Actions (GPTs)**:
+   - Import configuration from `https://your-app.onrender.com/openapi.yaml`.
+   - Ensure the model knows how to interpret the `ui` field in the response (Skybridge pattern).
 
 ## Connecting to Claude (Desktop)
 
