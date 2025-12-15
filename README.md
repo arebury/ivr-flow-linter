@@ -50,10 +50,14 @@ uvicorn src.main:app --host 0.0.0.0 --port 8000 --reload
 ```
 Visit `http://localhost:8000/demo` for an interactive simulator.
 
-### Running Tests
-```bash
-pytest tests/
-```
+### Validating the Demo
+1. Run server: `uvicorn src.main:app --host 0.0.0.0 --port 8000 --reload`
+2. Open `http://localhost:8000/demo`
+3. Select "Invalid: Dead End" from the dropdown.
+4. Click **Lint & Render**.
+5. Verify:
+   - "Parsed Result" tab shows errors.
+   - Widget renders the flow with error indicators.
 
 ## Deployment (Render)
 

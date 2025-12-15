@@ -58,6 +58,38 @@ def test_mcp_lint_flow():
     assert "window.__IVR_LINT_RESULT__" in ui["html"]
     
 def test_widget_endpoint():
-    response = client.get("/widget")
+    response = client.get("/demo")
     assert response.status_code == 200
-    assert "IVR Linter" in response.text
+    assert "IVR Linter Demo (Hardened)" in response.text
+
+def test_examples_endpoint():
+    """Verify examples can be fetched"""
+    response = client.get("/examples/invalid_dead_end.json")
+    assert response.status_code == 200
+    data = response.json()
+    assert "nodes" in data
+    assert "edges" in data
+
+def test_lint_demo_bad_flow():
+    """Integration test: demo_bad_flow should return errors"""
+    # Load demo_bad_flow from file or use dict
+    import json
+    with open("examples/demo_bad_flow.json") as f:
+        bad_flow = json.load(f)
+
+    response = client.post("/mcp", json={
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "params": {
+            "arguments": bad_flow
+        },
+        "id": "integration-test"
+    })
+    
+    assert response.status_code == 200
+    result = response.json()["result"]
+    data = result["data"]
+    
+    assert data["score"] < 100
+    assert len(data["errors"]) > 0
+    assert "window.__IVR_LINT_RESULT__" in result["ui"]["html"]

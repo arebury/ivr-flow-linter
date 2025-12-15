@@ -1,0 +1,17 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.9.6, pytest-8.0.0, pluggy-1.6.0
+rootdir: /Users/rafareses/.gemini/antigravity/scratch/ivr-flow-linter
+plugins: asyncio-0.23.5, anyio-4.12.0
+asyncio: mode=strict
+collected 13 items
+
+tests/test_integration.py ......                                         [ 46%]
+tests/test_linter.py .......                                             [100%]
+
+=============================== warnings summary ===============================
+venv/lib/python3.9/site-packages/pydantic/_internal/_config.py:272
+  /Users/rafareses/.gemini/antigravity/scratch/ivr-flow-linter/venv/lib/python3.9/site-packages/pydantic/_internal/_config.py:272: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.6/migration/
+    warnings.warn(DEPRECATION_MESSAGE, DeprecationWarning)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 13 passed, 1 warning in 0.34s =========================
