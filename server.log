@@ -1,8 +1,7 @@
-INFO:     Started server process [82066]
+INFO:     Started server process [83802]
 INFO:     Waiting for application startup.
 INFO:     Application startup complete.
 INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
-INFO:     127.0.0.1:64157 - "GET /demo HTTP/1.1" 200 OK
-INFO:     127.0.0.1:64157 - "GET /examples/demo_bad_flow.json HTTP/1.1" 200 OK
-INFO:     127.0.0.1:64173 - "GET /examples/invalid_dead_end.json HTTP/1.1" 200 OK
-INFO:     127.0.0.1:64179 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65215 - "GET /demo HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65231 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65264 - "POST /mcp HTTP/1.1" 200 OK
